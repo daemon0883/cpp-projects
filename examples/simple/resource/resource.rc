@@ -1,0 +1,75 @@
+#include <winres.h>
+
+#pragma code_page(65001)
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+#ifndef VERSION_NAME
+#define VERSION_NAME ""
+#endif
+
+#ifndef VERSION_FILENAME
+#define VERSION_FILENAME ""
+#endif
+
+#ifndef VERSION_COPYRIGHT
+#define VERSION_COPYRIGHT ""
+#endif
+
+#ifndef VERSION_MAJOR
+#define VERSION_MAJOR 0
+#endif
+
+#ifndef VERSION_MINOR
+#define VERSION_MINOR 0
+#endif
+
+#ifndef VERSION_PATCH
+#define VERSION_PATCH 0
+#endif
+
+#ifndef VERSION_TWEAK
+#define VERSION_TWEAK 0
+#endif
+
+#define __STRING(x) #x
+#define STRING(x) __STRING(x)
+
+#define __VERSION_STRUCT(a, b, c, d) a, b, c, d
+#define __VERSION_STRING(a, b, c, d) STRING(a##.##b##.##c##.##d)
+
+#define VERSION_STRUCT __VERSION_STRUCT(VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, VERSION_TWEAK)
+#define VERSION_STRING __VERSION_STRING(VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, VERSION_TWEAK)
+
+1 VERSIONINFO
+FILEVERSION VERSION_STRUCT
+PRODUCTVERSION VERSION_STRUCT
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS VS_FF_DEBUG
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+{
+	BLOCK "StringFileInfo"
+	{
+		BLOCK "000004B0"
+		{
+			VALUE "FileDescription", VERSION_NAME
+			VALUE "LegalCopyright", VERSION_COPYRIGHT
+			VALUE "ProductVersion", VERSION_STRING
+			VALUE "ProductName", VERSION_NAME
+			VALUE "OriginalFilename", VERSION_FILENAME
+		}
+	}
+	BLOCK "VarFileInfo"
+	{
+		VALUE "Translation", 0x0000, 0x04B0
+	}
+}
+
+1 ICON "icon.ico"
+
+STRINGTABLE
+{
+	1 "Мой движок"
+}

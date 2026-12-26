@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.25)
+
+project("snake" VERSION 0.1 DESCRIPTION "Snake")
+
+add_executable(${PROJECT_NAME} WIN32 "source/main.cpp")
+target_link_libraries(${PROJECT_NAME} PRIVATE "engine")
+
+if(MSVC)
+	target_link_options(${PROJECT_NAME} PRIVATE "/MANIFEST:embed")
+	target_sources(${PROJECT_NAME} PRIVATE "resource/main.manifest" "resource/version.rc" "resource/resource.rc")
+	target_compile_definitions(${PROJECT_NAME} PRIVATE
+		VERSION_NAME="${PROJECT_DESCRIPTION}"
+		VERSION_FILENAME="$<TARGET_FILE_NAME:${PROJECT_NAME}>"
+		VERSION_COPYRIGHT="\\xA9 2025 ${PROJECT_DESCRIPTION}."
+		VERSION_MAJOR=$<IF:$<BOOL:${PROJECT_VERSION_MAJOR}>,${PROJECT_VERSION_MAJOR},0>
+		VERSION_MINOR=$<IF:$<BOOL:${PROJECT_VERSION_MINOR}>,${PROJECT_VERSION_MINOR},0>
+		VERSION_PATCH=$<IF:$<BOOL:${PROJECT_VERSION_PATCH}>,${PROJECT_VERSION_PATCH},0>
+		VERSION_BUILD=$<IF:$<BOOL:${PROJECT_VERSION_TWEAK}>,${PROJECT_VERSION_TWEAK},0>
+	)
+endif()
+
+install(TARGETS ${PROJECT_NAME})
